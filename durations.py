@@ -1,16 +1,17 @@
 """Parse and format human-readable durations like '90s' or '2h'."""
 import re
+from decimal import Decimal
 
 UNITS = {'s': 1, 'm': 60, 'h': 3600, 'd': 86400}
 
 
 def parse_duration(text: str) -> int:
     """Return the number of seconds in `text`, such as '90s' or '2h'."""
-    match = re.fullmatch(r'(\d+)([smhd])', text.strip())
+    match = re.fullmatch(r'(\d+(?:\.\d+)?|\.\d+)([smhd])', text.strip())
     if match is None:
         raise ValueError(f'not a duration: {text!r}')
     number, unit = match.groups()
-    return int(number) * UNITS[unit]
+    return round(Decimal(number) * UNITS[unit])
 
 
 def format_duration(seconds: int) -> str:
