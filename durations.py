@@ -14,8 +14,10 @@ def parse_duration(text: str) -> int:
 
 
 def format_duration(seconds: int) -> str:
-    """Return `seconds` in the largest unit that divides it, such as '2h'."""
+    """Return `seconds` split into the largest units first, such as '1h30m'."""
+    parts = []
     for unit, size in sorted(UNITS.items(), key=lambda item: -item[1]):
-        if seconds % size == 0:
-            return f'{seconds // size}{unit}'
-    return f'{seconds}s'
+        count, seconds = divmod(seconds, size)
+        if count:
+            parts.append(f'{count}{unit}')
+    return ''.join(parts) or '0s'
