@@ -19,6 +19,8 @@ def test_parse_decimals():
 def test_parse_rejects_garbage():
     with pytest.raises(ValueError):
         parse_duration('soon')
+    with pytest.raises(ValueError):
+        parse_duration('1.5x')
 
 
 def test_format():
