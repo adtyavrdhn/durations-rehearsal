@@ -21,6 +21,11 @@ def test_parse_rejects_garbage():
         parse_duration('soon')
 
 
+def test_parse_rejects_decimal_with_bad_unit():
+    with pytest.raises(ValueError):
+        parse_duration('1.5x')
+
+
 def test_format():
     assert format_duration(7200) == '2h'
     assert format_duration(90) == '90s'
