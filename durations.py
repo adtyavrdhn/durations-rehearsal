@@ -5,12 +5,11 @@ UNITS = {'s': 1, 'm': 60, 'h': 3600, 'd': 86400}
 
 
 def parse_duration(text: str) -> int:
-    """Return the number of seconds in `text`, such as '90s' or '2h'."""
-    match = re.fullmatch(r'(\d+)([smhd])', text.strip())
-    if match is None:
+    """Return the number of seconds in `text`, such as '90s', '2h' or '1h30m'."""
+    stripped = text.strip()
+    if re.fullmatch(r'(\d+[smhd])+', stripped) is None:
         raise ValueError(f'not a duration: {text!r}')
-    number, unit = match.groups()
-    return int(number) * UNITS[unit]
+    return sum(int(number) * UNITS[unit] for number, unit in re.findall(r'(\d+)([smhd])', stripped))
 
 
 def format_duration(seconds: int) -> str:
